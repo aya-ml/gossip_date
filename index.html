@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./gg-180.png">
+<link rel="icon" href="./gg-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gossip Girl">
+<title>Gossip Girl | Новогодний выпуск</title>
+<style>
+:root{color-scheme:light;--bg:#f4f4f7;--paper:#fff;--ink:#191820;--muted:#62616d;--line:#e6e5ec;--pink:#ce295d;--blue:#2456d7;--story:linear-gradient(35deg,#fba759,#f74e72 47%,#8565ec);--ui:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--ink)}body{margin:0;font:15px/1.45 var(--ui)}
+[hidden]{display:none!important}button,input{font:inherit}button{color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.shell{width:min(100%,520px);margin:0 auto 30px;background:var(--paper);min-height:100vh}
+.mast{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px 11px;background:#fffffffa;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.logo{font:700 italic 32px/.95 Georgia,"Times New Roman",serif;letter-spacing:-.085em;margin:0 0 3px;color:#1f1826;white-space:nowrap}.logo span{color:var(--pink)}.edition{font-size:9px;line-height:1.15;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.wire{display:flex;align-items:flex-start;flex-direction:column;white-space:nowrap;gap:1px}.wire b{font-size:10px;font-weight:800;letter-spacing:.045em;color:var(--pink)}.wire span{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:13px 15px 10px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.story{display:grid;min-width:57px;flex:none;justify-items:center;gap:4px;padding:0;border:0;background:none;color:var(--ink);font-size:10px;font-weight:650;white-space:nowrap}
+.storyring{display:grid;place-items:center;width:52px;height:52px;padding:2px;border-radius:50%;background:var(--story)}
+.storyring>span,.storyring>img{display:grid;place-items:center;width:48px;height:48px;border:2px solid #fff;border-radius:50%;background:#272136;color:white;font:700 12px var(--ui);object-fit:cover}
+.story:first-child .storyring>span{background:#402552}.story:nth-child(3n) .storyring>span{background:#4a3041}
+.post{padding-bottom:10px;border-bottom:7px solid var(--bg);scroll-margin-top:73px}
+.byline{display:flex;align-items:center;gap:8px;padding:10px 14px;min-height:56px}
+.byline strong{display:flex;align-items:center;gap:4px;font-size:13px;line-height:1.2}.byline small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.avatar{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;font-weight:750;color:#fff;background:#37294b;font-size:11px}
+.byline .avatar{background:var(--story);border:2px solid #fff;box-shadow:0 0 0 1px #e8667c}
+.verified{width:13px;height:13px;color:var(--blue)}.folio{margin-left:auto;color:var(--muted);font-size:10px;font-weight:650}
+.visual{position:relative;display:grid;place-items:center;isolation:isolate;width:100%;margin:0;padding:0;border:0;overflow:hidden;background:#eae5f5}
+.visual img{display:block;width:100%;aspect-ratio:4/4.15;max-height:72vh;object-fit:cover}
+.plate{display:grid;place-content:center;justify-items:center;gap:12px;width:100%;aspect-ratio:4/3.15;min-height:175px;background:radial-gradient(ellipse at 34% 16%,#eee5f9,#e7e6f4 67%,#f0e2e8);color:#4a395e}
+.plate svg{width:96px;max-width:37vw}.eyebrow{font-size:9px;color:#625472;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.stamp{position:absolute;top:12px;right:13px;padding:4px 8px;border-radius:999px;background:#1f1931c9;color:#fff;font-size:9px;font-weight:650}
+.body{padding:0 14px}.metrics{display:flex;align-items:center;gap:10px;min-height:45px;padding:1px 0;color:var(--muted);font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.metrics button{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 1px;border:0;background:none;color:var(--ink);font-weight:600}.metrics svg{display:block;width:21px;height:21px;flex:none}
+.metrics .like[aria-pressed=true]{color:var(--pink)}.metrics .like[aria-pressed=true] svg{fill:currentColor}.metrics>.view{margin-left:auto;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.metrics>.view svg{width:15px;height:15px}
+.location{display:none}.body h2{margin:0 0 3px;font-size:18px;line-height:1.2;letter-spacing:-.035em;font-weight:750}.body p{margin:0;color:var(--ink);font-size:13px;line-height:1.5}.caption-author{font-weight:750;margin-right:.45em}.sign{margin-top:5px;color:var(--muted);font-size:11px;font-style:italic}
+.comments{margin:13px 0 0;padding-top:9px;border-top:1px solid var(--line)}.collabel{display:flex;justify-content:space-between;gap:7px;font-size:12px;align-items:center}.live-label{color:var(--pink);font-size:9px;font-weight:750}.commentlist{padding-top:2px}
+.comment{display:flex;align-items:flex-start;gap:7px;min-height:31px;padding:5px 0;animation:fade .26s ease both}.comment>.avatar{width:23px;height:23px;background:#e9e3f7;color:#473563;font-size:10px}.comment:nth-child(3n+2)>.avatar{background:#f8e4ed;color:#6b2548}.comment:nth-child(3n)>.avatar{background:#dcebf6;color:#21476b}
+.commenttext{min-width:0;overflow-wrap:anywhere;flex:1}.commentmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;color:var(--ink);font-size:10px}.commentmeta time{font-size:9px;color:var(--muted)}.commenttext p{font-size:12px;line-height:1.35}.comment.reply{margin-left:17px}
+@keyframes fade{from{opacity:.55}to{opacity:1}}@media(prefers-reduced-motion:reduce){.comment{animation:none}}
+.commentcontrols{display:flex;gap:12px;padding:3px 0}.more{border:0;background:none;color:var(--blue);font-size:11px;font-weight:650;padding:4px 1px}.comments form{margin-top:3px;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:24px;padding:1px 8px}.comments input{flex:1;min-width:0;min-height:38px;border:0;background:transparent;padding:4px;color:var(--ink);font-size:16px}.comments button[type=submit]{border:0;background:none;color:var(--blue);padding:4px;font-size:11px;font-weight:750}.formnote{display:block;color:var(--muted);font-size:9px;margin:4px 6px}
+.setup{margin:12px 10px 10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fbfaff}.setup h1{margin:0;font-size:21px}.setup label{display:block;margin:10px 0;font-weight:650;font-size:13px}.setup label input,.setup label small{display:block;max-width:100%;font-size:12px}.setup button,.viewer button{padding:7px 10px;margin:3px 4px 3px 0;border:1px solid var(--line);border-radius:8px;background:#fff}.setup button:disabled{opacity:.5}.rehearsal-banner,.share-note{padding:6px 12px;color:#5a315e;font-size:11px;background:#f6e5f1}
+.viewer{max-width:min(96vw,920px);max-height:92dvh;border:0;padding:8px;border-radius:12px;background:#fff;color:var(--ink);overflow:auto}.viewer::backdrop{background:#17131de0}.viewer img{display:block;max-width:100%;height:auto;margin:auto}.viewer button{position:sticky;top:0;z-index:1}.sr{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+@media(min-width:555px){.shell{border:1px solid var(--line);border-top:0}}@media(max-width:350px){.body{padding-inline:10px}.metrics{gap:7px;font-size:10px}.metrics svg{width:18px;height:18px}.metrics>.view svg{width:13px}.mast{gap:7px;padding-inline:12px}}
+
+/* An early-2010s New York fashion-blog masthead. The feed below stays unchanged. */
+.mast .logo{display:flex;align-items:baseline;gap:4px;margin:0 0 3px;padding:0 2px 3px 0;text-indent:0;color:#17151e;font-style:normal;line-height:.98;letter-spacing:normal}
+.mast .logo .gossip{font:400 36px/.99 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.088em;color:#17151e}
+.mast .logo .girl{font:400 italic 39px/.97 Georgia,"Times New Roman",serif;letter-spacing:-.09em;color:#b11e53}
+.mast .edition{font-size:8px;letter-spacing:.13em}.mast .edition i{font-style:normal;color:#b11e53;margin:0 3px}
+.comment-empty{color:var(--muted);font-size:11px;padding:7px 0}
+@media(min-width:420px){.mast .logo .gossip{font-size:40px}.mast .logo .girl{font-size:43px}}
+
+.logo{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.mast{gap:5px;padding-inline:12px}
+.wire{margin-left:auto}
+.refresh{width:40px;height:42px;border:0;background:none;color:#b11e53;padding:9px;flex:none}
+.refresh svg{display:block;width:100%}
+.refresh:disabled svg{transform:rotate(360deg);transition:transform .45s}
+@media(max-width:355px){.mast .logo .gossip{font-size:30px}.mast .logo .girl{font-size:33px}.mast .edition{font-size:7px}.mast{padding-inline:7px}}
+.setup button.primary{background:#b11e53;color:white}
+.setup label input{margin-block:5px;font-size:14px}
+.setup small{color:#8e1742}
+.masked .shell,.masked dialog{visibility:hidden}
+</style></head>
+<body><main class="shell"><header class="mast"><div><h1 class="logo" aria-label="Gossip Girl"><span class="gossip">gossip</span><span class="girl">girl</span></h1><div class="edition">THE MOSCOW EDIT <i>✦</i> ЗИМНИЙ СЕЗОН</div></div><div class="wire"><b>● В ЭФИРЕ</b><span id="wire-view"></span></div><button class="refresh" aria-label="Обновить ленту"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10a9 9 0 1 0-2 8M21 4v6h-6"/></svg></button></header>
+<nav class="stories" id="stories" aria-label="Открытые публикации"></nav><section class="setup" id="setup" hidden></section><section id="feed" class="feed" aria-label="Лента"></section><div class="sr" id="live" aria-live="polite"></div><noscript>Для ленты нужен JavaScript.</noscript></main>
+<script type="application/json" id="packed">{"id":"draft","setup":true,"photos":[]}</script>
+<script>
+const posts=[["Попались", "У подъезда", "Замечены у подъезда. Полина и Саша вышли из дома за руку и, судя по всему, рассчитывали провести этот день вдвоём. Как мило. Саша, ты забыл предупредить об этом моих фотографов. Полина, держи телефон под рукой. Сегодня я буду писать тебе чаще, чем он.", "M26 112V30h68v82 M43 112V42h38v70 M72 78h3 M18 112h84 M13 30h89 M100 58l13-10 M107 72l17-2", "Полина и Саша выходят из дома за руку", 278, 34, []], ["Кто третий?", "Воробьёвы горы", "На «Воробьёвых горах» Полина смотрит в одну сторону, Саша в другую. А я бы на её месте посмотрела чуть ниже. В руке у Саши два билета, и на каждом чей-то очаровательный профиль. Осторожнее, Саша. Кажется, сегодня за внимание Полины тебе придётся побороться.", "M27 67l62-16 9 37-62 16-9-37z M43 79l12-3m-9 10 8-2 M62 75l9-2 2-14 6-2 4 9-6 3 2 11-15 4z M17 35v-8h8m74 0h8v8m0 72v8h-8m-74 0h-8v-8", "Два билета с оранжевой эмблемой в руке Саши", 426, 52, []], ["Уже чьё-то", "Новокузнецкая", "На «Новокузнецкой» Полина рискует влюбиться в то, что до неё уже любили. И Саша сам её сюда привёз. Какая самоуверенность! Мой источник успел разглядеть на одной из вывесок только «RAT…». Полина, загляни за соседнюю дверь тоже. В этих переулках самые интересные истории висят на плечиках. И почти все в одном экземпляре.", "M12 32h104v70H12z M24 32l7-12h22l7 12 M86 66a22 22 0 1 1-44 0 22 22 0 1 1 44 0 M98 43h8", "Полина и Саша у Новокузнецкой", 589, 76, []], ["Как обычно?", "Охотный Ряд", "Охотный Ряд. Саша обнял Полину за плечи, и мой фотограф на секунду забыл, что он на работе. Хорошо хоть первую букву на вывеске запомнил. Латинская S. А дальше, Полина, иди на запах свежеобжаренных зёрен. Посмотрим, сможет ли Саша сказать «ей как обычно» и без подсказки вспомнить, на каком молоке.", "M13 105h102 M24 105V46h30v59 M54 105V21h39v84 M93 54h14v51 M36 62h6 M36 76h6 M66 36h5 M78 36h5 M66 52h5 M78 52h5", "Саша обнимает Полину за плечи у светящейся витрины", 714, 94, []], ["Молния подвела", "В метро", "Полина, помнишь бордовый рюкзак на «Воробьёвых горах»? Я тоже. Весь день Саша держал язык за зубами, а вот молния на рюкзаке к вечеру сдалась. Две белые подсказки, и обе в дырочках. Куда в декабре ходят в таком виде? Дальше вы без меня. Уж один поцелуй я вам оставлю за кадром.", "M30 99V49a34 34 0 0 1 68 0v50q0 12-12 12H42q-12 0-12-12 M42 68h44v30H42z M42 77h44 M50 18q14-18 28 0", "Пара стоит в обнимку, из рюкзака выглядывают края белой обуви с отверстиями", 862, 121, []]];
+const $=s=>document.querySelector(s), folder=$('#setup'), feed=$('#feed'), packed=JSON.parse($('#packed').textContent);
+const key='gossip.ny.v2.'+packed.id, oldKey='gossip.ny.v1.'+packed.id;
+const read=(k,f,p=key)=>{try{return JSON.parse(localStorage.getItem(p+k))??f}catch{return f}};
+const write=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{return false}};
+const random=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const fresh=()=>({open:0,seen:{},likes:{},comments:{},gate:null});
+const liveState=()=>read('.state',fresh());
+
+let editing=false;
+const onSetup=()=>editing;
+let practice=false,progress=liveState(),timers=[];
+let photoKeys=posts.map((_,i)=>'.photo'+i);
+const photo=i=>read(photoKeys[i],packed.photos[i]||read(photoKeys[i],'',oldKey));
+const save=()=>practice||write('.state',progress);
+const ru=new Intl.NumberFormat('ru');
+const announce=s=>{$('#live').textContent=s};
+function el(tag,cls,str){const e=document.createElement(tag);if(cls)e.className=cls;if(str!=null)e.textContent=str;return e}
+function receive(now){const i=progress.open++;progress.seen[i]=now;progress.gate=progress.open<posts.length?{need:random(2,6),count:0}:null;save()}
+function arrive(isReload){
+ if(onSetup())return;
+ const now=Date.now();
+ if(!progress.open){receive(now);return}
+ const {gate,open,seen}=progress;
+ if(!isReload||!gate||now-seen[open-1]<(practice?5000:1800000))return;
+ if(++gate.count>=gate.need)receive(now);else save();
+}
+
+const dlg=el('dialog','viewer'), big=el('img'), dismiss=el('button','','Закрыть ×');dlg.append(dismiss,big);document.body.append(dlg);dismiss.onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+const iconPaths={
+ heart:'<path d="M20.8 4.7a5.4 5.4 0 0 0-7.6 0L12 5.9l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.7a5.4 5.4 0 0 0 0-7.6Z"/>',
+ share:'<path d="M14 4l7 7-7 7v-4h-3c-3.5 0-6 1-8 4 .5-5 3.5-9 8-9h3z"/>',
+ talk:'<path d="M21 11.5a8.6 8.6 0 0 1-9 8.2H9l-5 2 1.4-4.8a7.9 7.9 0 0 1-2.4-5.4 9 9 0 0 1 18 0Z"/><path d="M8 11.5h8"/>',
+ view:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="2.5"/>'};
+function icon(kind){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[kind]+'</svg>'}
+function counter(node,kind,label){node.innerHTML=icon(kind);const n=el('span');node.append(n);return v=>{n.textContent=ru.format(v);node.setAttribute('aria-label',label+': '+ru.format(v))}}
+function rng(seed){return ()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return seed>>>0}}
+function stats(i,received){
+ const r=rng(((i+19)*8734231^received)|0||1), replies=rng(((i+29)*3751661^received)|0||1);
+ const likes=[0], shares=[0], views=[0], comments=[0], n=8192;
+ for(let j=1;j<=n;j++){
+  const likeStep=10+r()%191, shareStep=r()%11, viewStep=22+r()%410;
+  likes.push(likes[j-1]+likeStep);shares.push(shares[j-1]+shareStep);
+  views.push(views[j-1]+likeStep+viewStep);comments.push(comments[j-1]+3+replies()%5)
+ }
+ return function(t){return [likes,shares,views,comments].map(xs=>Math.floor(t/n)*xs[n]+xs[t%n])}
+}
+async function sharePost(i){
+ const title='Gossip Girl • '+posts[i][0];
+ const isFile=location.protocol!=='https:'&&location.protocol!=='http:';
+ const url=new URL(location.href); url.search=''; url.hash='post-'+i;
+ const value=isFile?title+'\n'+posts[i][2]:url.href;
+ const data=isFile?{title,text:posts[i][2]}:{title,url:value};
+ try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e.name==='AbortError')return}
+ const note=isFile?'Текст скопирован':'Ссылка скопирована';
+ const target=document.querySelector('#post-'+i+' .share');
+ const flash=()=>{announce(note+'.');if(!target)return;const msg=el('span','share-note',note);target.parentNode.insertAdjacentElement('afterend',msg);setTimeout(()=>msg.remove(),2600)};
+ try{await navigator.clipboard.writeText(value);flash();return}catch{}
+ prompt(isFile?'У локального файла нет общей ссылки. Можно скопировать текст без фотографии:':'Скопируй ссылку. Она не передаёт прогресс игры:',value);
+}
+
+
+const handles=['@xoxo_lena','@mamavchate','@poli_defence','@sashasprav','@ne_veru','@sneg_na_chelke','@metro_maniac','@citylights','@coldbrew'];
+const quotes=[[["Она уже с телефоном в руке", 0], ["Полина, обернись 😭", 1], ["Саша смотрит под ноги. Очень зря", 2], ["Хочу этот шарф. И такое свидание тоже", 3], ["Сколько вас там у подъезда вообще? 👀", 4], ["Я бы уже спросила, куда мы идём", 5], ["Он бы всё равно не сказал)", 6], ["Как они оба в чёрном вышли, договорились?", 7]], [["Зум на правый нижний угол, девочки", 0], ["У меня одной экран уже в отпечатках? 😂", 1], ["Там ушки или я придумываю?", 2], ["Я вижу два билета. Уже завидую", 3], ["А Полина, кажется, заметила фотографа", 4], ["И как он умудряется держать это у неё под носом?", 5], ["Она смотрит вообще в другую сторону))", 6], ["У того, кто на билете, отличная причёска", 7]], [["Я на первом предложении чуть не подавилась", 0], ["Саша, мы на твоей стороне 😂", 1], ["Так, перечитала. Можно выдохнуть", 2], ["Похоже, я знаю этот переулок", 3], ["Кто тоже всегда говорит «я на пять минут»?", 4], ["А выходит через полтора часа. Я.", 5], ["Мне теперь интересно, что она выберет", 6], ["Полина, если сомневаешься, бери!", 7]], [["Фотограф, мы тебя понимаем 🥹", 0], ["Рука на плече. Всё, я растаяла", 1], ["А если она каждый раз берёт разное?", 2], ["Тогда экзамен со звёздочкой", 3], ["Как красиво свет от витрины падает на асфальт", 4], ["Узнал её заказ с первого раза и всё, женись", 5], ["Человек в синем спешит читать новый пост", 6], ["Я бы сохранила этот кадр на заставку", 7]], [["Я реально вернулась ко второму фото. Тот же рюкзак!", 0], ["А я думала, он пустой 😭", 1], ["Декабрь на дворе вообще-то", 2], ["Кто заметил сразу, признавайтесь", 3], ["Они так стоят, что я про загадку забыла", 4], ["Молния сегодня за нас", 5], ["Саша, сколько ты это всё носил на себе?", 6], ["Ладно, фотограф, теперь правда уходи 🤍", 7]]];
+const topics=[["шарф Полины", "взгляд Саши", "белый телефон", "две двери", "рука в руке", "первый кадр", "всё в чёрном", "секретный маршрут", "их пальто", "снег на ступеньках", "фотограф у дома", "утро в Москве"], ["оранжевый кружок", "два билета", "профиль на бумаге", "эти ушки", "взгляд Полины", "бордовый рюкзак", "рука Саши", "маленький рисунок", "нижний угол", "окна станции", "второй билет", "Воробьёвы горы"], ["чужая история", "Новокузнецкая", "эти переулки", "вторая любовь", "реакция Саши", "находка дня", "пять минут", "выбор Полины", "чужое прошлое", "внезапный поворот", "первая фраза", "ещё один адрес"], ["рука на плече", "огни витрины", "мокрый асфальт", "любимый заказ", "два слова", "вечерняя Москва", "Охотный Ряд", "прохожий в синем", "память Саши", "свет на мостовой", "зимний вечер", "этот жест"], ["бордовый рюкзак", "молния", "белая пара", "кадр со спины", "объятия в метро", "декабрь", "второй снимок", "последняя подсказка", "секрет Саши", "приоткрытый карман", "белые точки", "поцелуй за кадром"]];
+const extraHandles=('tinsel metroverse coatcheck windowseat flatwhite moscoweyes notesfromtable loopline snowglobe svet_v_okne kurochka paltoshop winter_dasha vika_online na_lifte olesya17 milapocket suetolog poluночь katyam vika_kadr marshrutka posle_semnadzati gazeta777 4ashka perronka olgush anna_z bez_spoilerov iskrinka verayu polklata nora_reads nela_t closeup marshrut_p chitatelnitsa zima_moya lastpage sasha_na_meste sonya_na_linii vse_kadry moscow_metro beze22 elena_svet lina_etazh dva_bileta gluhoy_telefon red_lipstick maynotes pozdnie_novosti dasha_bez_chaya april_muse kofe_v_snegu tost_na_zavtrak vzglyad_iz_zala dina_msk vorobey45 gazetchitsa hello_from_center').split(' ').map(x=>'@'+x);
+const angles=[
+ t=>'Мне нравится, что у всех своя версия, а меня зацепило одно: '+t+'.',
+ t=>'окей, мне надо знать: «'+t+'» вообще имеет значение?',
+ t=>'На пересмотре заметила вот что: '+t+'. Первый раз вообще пропустила.',
+ t=>'Секунду, мне одной в глаза бросилось вот это: '+t+'?',
+ t=>'Без спойлеров: мой фаворит сегодня — «'+t+'».',
+ t=>'Все в чате сыщики, а у меня в голове только '+t+'.',
+ t=>'Шла читать комментарии ради одной вещи: '+t+'. Ну что, не я одна!',
+ t=>'Подожду следующего кадра, прежде чем писать теорию про «'+t+'».',
+ t=>'Пока не готова объяснить почему, но мой голос за «'+t+'».',
+ t=>'Я тут из будущего: '+t+' всё равно обсуждают. Не зря зашла.',
+ t=>'и всё-таки «'+t+'» — это был мой любимый момент.',
+ t=>'Хочу отдельный маленький пост про «'+t+'», а не очередную теорию на пять экранов.',
+ t=>'Проверила ещё раз на большом экране. Теперь вижу, о чём вы: '+t+'.',
+ t=>'По-моему, «'+t+'» вообще не улика. Просто красивый кадр.',
+ t=>'Кто-то уже написал про «'+t+'», но меня выносит каждый раз.',
+ t=>'Пока обсуждают всё подряд, запишу себе на полях: '+t+'.',
+ t=>'Ну всё, «'+t+'» забираю себе в название плейлиста.',
+ t=>'если бы мне нужно было пересказать весь пост двумя словами: «'+t+'».',
+ t=>'Нет, про «'+t+'» вы не в том месте смотрите. Смотрите ещё раз.',
+ t=>'жду версию от Полины. Особенно про «'+t+'».',
+ t=>'ну «'+t+'»... давайте на этом пока остановимся.',
+ t=>'у кого в голове сразу «'+t+'»? вы мои люди.',
+ t=>'Не придирайтесь ко мне, но «'+t+'» — мой прогноз на следующий выпуск.'
+];
+function audience(i){
+ const hand=quotes[i].map(([m,h,r])=>[handles[h],m,!!r]), r=rng(6187351+i*9881);
+ const pool=angles.flatMap((angle,a)=>topics[i].map((t,b)=>[extraHandles[(b*13+a*11+i*17)%extraHandles.length],angle(t),false]));
+ for(let j=pool.length-1;j>0;j--){const k=r()%(j+1);[pool[k],pool[j]]=[pool[j],pool[k]]}
+ const count=[137,183,224,207,268][i];
+ return [...hand,...pool.slice(0,count-hand.length)];
+}
+
+
+function post(i){
+ const active=folder.hidden, received=active?progress.seen[i]:Date.now(), stat=stats(i,received);
+ const age=()=>Math.max(0,Math.floor((Date.now()-received)/1000));
+ const [title,place,story,path,label,views,likes,comments]=posts[i], article=el('article','post');article.id='post-'+i;
+ const header=el('div','byline'), copy=el('div'), author=el('strong','','gossip.moscow');
+ author.insertAdjacentHTML('beforeend','<svg class="verified" aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.1 12.5 3l3.2-.1 1 3 2.6 1.8-1 3 1 3-2.6 1.8-1 3-3.2-.1L10 19 7.5 17.4l-3.2.1-1-3L.7 12.7l1-3-1-3 2.6-1.8 1-3 3.2.1z"/><path d="m6.8 9.8 2.2 2.1 4.2-4.1" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+ copy.append(author,el('small','',place));header.append(el('span','avatar','GG'),copy,el('span','folio','Пост '+(i+1)));
+ const img=photo(i), visual=el(img?'button':'div','visual');visual.style.display='grid';
+ if(img){const tag=el('img');tag.src=img;tag.alt=label;visual.type='button';visual.setAttribute('aria-label','Открыть фото: '+label);visual.onclick=()=>{big.src=img;big.alt=label;dlg.showModal()};visual.append(tag)}
+ else {const p=el('div','plate');p.innerHTML='<svg aria-hidden="true" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="64" cy="64" r="52" stroke-opacity=".23"/><path d="'+path+'" stroke-linecap="round" stroke-linejoin="round"/></svg>';p.append(el('div','eyebrow','Иллюстрация · вместо фото'));visual.append(p)}
+ visual.append(el('span','stamp','G.G. / '+String(i+1).padStart(2,'0')));
+ const body=el('div','body'), summary=el('p');
+ summary.append(el('strong','caption-author','gossip.moscow'),document.createTextNode(story));
+ body.append(el('h2','',title),summary,el('div','sign','XOXO, Gossip Girl'));
+ const bar=el('div','metrics'), like=el('button','like'), share=el('button','share'), talk=el('button','talk'), section=el('div','comments'), list=el('div','commentlist'), form=el('form'), input=el('input'), submit=el('button','','Отправить');
+ const cHead=el('div','collabel'), more=el('button','more','Ещё 5 →'), resume=el('button','more resume','К эфиру'), controls=el('div','commentcontrols');resume.hidden=true;controls.append(more,resume);
+ cHead.append(el('strong','','Под публикацией'),el('span','live-label','● В эфире'));
+ like.type=share.type=talk.type=more.type=resume.type='button';input.type='text';input.placeholder='Твой комментарий';input.maxLength=240;input.setAttribute('aria-label','Твой комментарий');submit.type='submit';form.append(input,submit);section.append(cHead,list,controls,form);
+ const likeNum=counter(like,'heart','Нравится'), shareNum=counter(share,'share','Репосты · Поделиться'), commentNum=counter(talk,'talk','Комментарии'), view=el('span','view'), viewNum=counter(view,'view','Просмотры');
+ const generated=audience(i);
+ let manualOffset=null,last=-1,liveOffset=0,lastRows=0;
+ function drawStats(){
+  const [l,s,v,c]=stat(age()), on=!!progress.likes[i];
+  like.setAttribute('aria-pressed',String(on));likeNum(l+Number(on));shareNum(s);viewNum(v);
+  commentNum(c+(progress.comments[i]||[]).length);
+ }
+ function drawComments(force=false){
+  const seconds=age(), turn=Math.floor(seconds/12), arrived=stat(seconds)[3];
+  const mine=(progress.comments[i]||[]).slice().reverse().map(text=>['Ты',text,false,true]);
+  const all=[...mine,...generated.slice(0,arrived)], rows=Math.min(5,all.length);
+  more.hidden=all.length<=5;
+  if(!force&&turn===last&&rows===lastRows)return;
+  if(!force&&turn!==last&&manualOffset!==null){manualOffset=null;resume.hidden=true}
+  last=turn;lastRows=rows;liveOffset=all.length?turn%all.length:0;
+  const offset=all.length?(manualOffset??liveOffset)%all.length:0;
+  list.replaceChildren();
+  if(!rows){list.append(el('div','comment-empty','Комментариев пока нет'));return}
+  for(let j=0;j<rows;j++){
+   const k=(offset+j)%all.length,[name,msg,reply,isMine]=all[k], row=el('div','comment'+(reply?' reply':'')), text=el('div','commenttext'), line=el('div','commentmeta');
+   line.append(el('strong','',name),el('time','',isMine?'ты':j===0||seconds<60?'сейчас':Math.min(j*2,Math.floor(seconds/60))+' мин'));
+   text.append(line,el('p','',msg));
+   row.append(el('span','avatar',name.replace(/^@/,'').slice(0,1).toUpperCase()),text);list.append(row);
+  }
+ }
+ more.onclick=()=>{manualOffset=((manualOffset??liveOffset)+5);drawComments(true);resume.hidden=false};
+ resume.onclick=()=>{manualOffset=null;resume.hidden=true;drawComments(true)};
+ like.onclick=()=>{progress.likes[i]=!progress.likes[i];save();drawStats()};
+ share.onclick=()=>sharePost(i);talk.onclick=()=>{section.scrollIntoView({block:'nearest'});input.focus({preventScroll:true})};
+ form.onsubmit=e=>{e.preventDefault();const s=input.value.trim();if(!s)return;(progress.comments[i]??=[]).push(s);const ok=save();input.value='';manualOffset=0;resume.hidden=false;drawStats();drawComments(true);announce(ok?'Комментарий добавлен.':'Комментарий добавлен, но не сохранится при закрытии.')};
+ drawStats();drawComments();
+ if(active)timers.push(setInterval(()=>{drawStats();drawComments()},250));
+ bar.append(like,share,talk,view);body.prepend(bar);body.append(section);article.append(header,visual,body);return article;
+}
+function render(){
+ for(const t of timers)clearInterval(t);timers=[];
+ const n=folder.hidden?progress.open:posts.length;
+ feed.replaceChildren(...Array.from({length:n},(_,i)=>post(i)).reverse());
+ const stories=$('#stories'); stories.hidden=!folder.hidden; stories.replaceChildren();
+ if(folder.hidden){
+  for(let i=0;i<n;i++){
+   const storyButton=el('button','story'), ring=el('span','storyring'), photoSrc=photo(i);
+   storyButton.type='button';storyButton.setAttribute('aria-label','Перейти к посту '+(i+1)+': '+posts[i][0]);
+   if(photoSrc){const thumb=el('img');thumb.src=photoSrc;thumb.alt='';ring.append(thumb)}
+   else ring.append(el('span','',String(i+1).padStart(2,'0')));
+   storyButton.append(ring,el('span','',['Попались','Взгляд','Слухи','Ближе','Секрет'][i]));
+   storyButton.onclick=()=>$('#post-'+i)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+   stories.append(storyButton);
+  }
+ }
+ const wire=$('#wire-view'), started=progress.seen[progress.open-1]||Date.now();
+ const updateWire=()=>{const t=Math.max(0,Math.floor((Date.now()-started)/1000));wire.textContent=ru.format(1143+221*n+((t*37)%233))+' онлайн'};
+ updateWire();timers.push(setInterval(updateWire,1000));
+}
+async function compress(file){
+ const url=URL.createObjectURL(file), image=new Image();
+ try {image.src=url;await image.decode();const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');const ratio=Math.min(1,1400/Math.max(image.width,image.height));canvas.width=Math.max(1,Math.round(image.width*ratio));canvas.height=Math.max(1,Math.round(image.height*ratio));ctx.fillStyle='#25202a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);
+ for(const q of [.9,.82,.72,.6,.48,.35]){const data=canvas.toDataURL('image/jpeg',q);if(data.length<480000)return data}throw Error('Фото слишком большое. Попробуй обрезать его.');
+ }finally{URL.revokeObjectURL(url)}
+}
+
+const logo=$('.logo'), refresh=$('.refresh');
+let choosing=false,taps=[],busy=false;
+function closeEditor(start=false){
+ if(busy)return;
+ if(practice){practice=false;progress=liveState();document.querySelector('.rehearsal-banner')?.remove()}
+ if(dlg.open)dlg.close();
+ big.removeAttribute('src');
+ editing=false;folder.hidden=true;folder.replaceChildren();refresh.hidden=false;
+ if(start){progress=fresh();save()}
+ arrive(false);render();scrollTo(0,0);
+}
+function openEditor(){
+ if(editing)return;
+ const pin=read('.editorCode',null);
+ const entry=prompt(pin?'Код редакции':'Придумай отдельный код редакции из 4 цифр');
+ if(entry===null)return;
+ if(pin?entry!==pin:!/^\d{4}$/.test(entry)){alert('Проверь код');return}
+ if(!pin&&!write('.editorCode',entry)){alert('Хранилище недоступно');return}
+ editing=true;folder.hidden=false;refresh.hidden=true;setup();render();scrollTo(0,0);
+}
+logo.onclick=()=>{
+ const now=Date.now();taps=taps.filter(t=>now-t<3500);taps.push(now);
+ if(taps.length>=7){taps=[];openEditor()}
+};
+refresh.onclick=()=>{
+ refresh.disabled=true;arrive(true);render();scrollTo(0,0);
+ setTimeout(()=>refresh.disabled=false,500);
+};
+function setup(){
+ const installed=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ const total=()=>photoKeys.filter((_,i)=>photo(i)).length;
+ const count=el('h1','','Редакция · '+total()+' из 5');
+ const status=el('p');status.setAttribute('role','status');
+ folder.replaceChildren(count,el('p','',installed?'Приложение с экрана «Домой». Фото сохраняются здесь.':'Режим браузера. Для свидания открой приложение с иконки и добавь кадры там.'));
+ const exit=el('button','','Вернуться к ленте'),start=el('button','primary','Начать с первого поста');
+ exit.onclick=()=>closeEditor();
+ start.onclick=()=>{if(confirm('Начать заново? Лайки и комментарии сбросятся. Все фото останутся.'))closeEditor(true)};
+ const states=[];
+ function field(label,accept,handle){
+  const row=el('label','',label),input=el('input'),state=el('small');
+  input.type='file';input.accept=accept;row.append(input,state);folder.append(row);
+  input.onclick=()=>choosing=true;
+  input.oncancel=()=>choosing=false;
+  input.onchange=async()=>{
+   choosing=false;
+   if(!input.files.length||busy)return;
+   busy=true;const controls=folder.querySelectorAll('button,input');
+   controls.forEach(c=>c.disabled=true);status.textContent='Сохраняю…';
+   try{await handle(input.files[0]);status.textContent='Сохранено на этом устройстве.'}
+   catch(e){alert(e.message||'Попробуй JPEG или PNG.');status.textContent='Проверь список кадров.'}
+   finally{input.value='';busy=false;controls.forEach(c=>c.disabled=false);update();render()}
+  };
+  return state;
+ }
+ function update(){
+  count.textContent='Редакция · '+total()+' из 5';
+  states.forEach((state,i)=>state.textContent=photo(i)?'✓ Сохранено':'Нет фото');
+ }
+ function put(i,data){
+  if(!write(photoKeys[i],data)||photo(i)!==data)throw Error('Не удалось сохранить кадр '+(i+1)+'. Проверь свободное место.');
+ }
+ posts.forEach((p,i)=>states.push(field((i+1)+'. '+p[1],'image/*',async f=>put(i,await compress(f)))));
+ const trial=el('button','','Репетиция');
+ trial.onclick=()=>{
+  closeEditor();practice=true;progress=fresh();arrive(false);render();
+  const bar=el('div','rehearsal-banner','Репетиция · через 5 секунд нажми ↻ от 2 до 6 раз. ');
+  const back=el('button','','Завершить');bar.append(back);back.onclick=()=>closeEditor();feed.before(bar)
+ };
+ update();folder.append(start,exit,trial,status,el('hr'),el('p','','Перенос через «Файлы». Набор содержит личные фото. Не публикуй его на GitHub.'));
+ const out=el('button','','Скачать набор фото');
+ out.onclick=()=>{
+  const a=el('a');a.download='issue.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({photos:posts.map((_,i)=>photo(i))})],{type:'application/json'}));
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+ folder.append(out);
+ field('Загрузить набор из «Файлов»','.json,application/json',async f=>{
+  if(f.size>2500000)throw Error('Слишком большой файл');
+  const {photos}=JSON.parse(await f.text());
+  if(!Array.isArray(photos)||photos.length!==5||photos.some(x=>typeof x!=='string'||x.length>=480000||(x&&!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x))))throw Error('Неверный набор фото');
+  for(const src of photos)if(src){const im=new Image();im.src=src;await im.decode()}
+  if(!confirm('Заменить кадры из набора? Пустые позиции сохранят прежние фото.'))throw Error('Импорт отменён');
+  photos.forEach((src,i)=>{if(src)put(i,src)});
+ });
+}
+function route(){
+ const requested=location.hash==='#setup';
+ if(requested||location.hash==='#rehearsal')history.replaceState(null,'',location.pathname);
+ if(requested)openEditor();
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&practice)closeEditor();
+ if(document.hidden&&editing)document.body.classList.add('masked');
+ else if(!document.hidden){
+  if(editing&&!busy&&!choosing)closeEditor();
+  document.body.classList.remove('masked');
+ }
+});
+window.addEventListener('pagehide',()=>{if(editing&&!busy)closeEditor()});
+arrive(performance.getEntriesByType('navigation')[0]?.type==='reload');render();route();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
